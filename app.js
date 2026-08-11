@@ -1,8 +1,12 @@
-﻿/**
+/**
  * Dolina Tsvetov â€” Cinematic Scroll Engine & UI Logic
  * Architecture: GlobalPlus / UnitySPirit (fur-natural style)
  * Handles WebP video frames rendering via 2D Canvas + Rose Gold Shimmer Particles
  */
+
+// === DEVICE DETECTION ===
+const isMobile = /Mobi|Android|iPhone/i.test(navigator.userAgent) || window.innerWidth < 768;
+const FRAME_DIR = isMobile ? 'frames-mobile' : 'frames-webp';
 
 // === CONSTANTS & FRAME MATH ===
 // TOTAL_FRAMES corresponds to 6 cinematic sections/clips Ã— 8s Ã— 10fps = 480 frames total.
@@ -11,10 +15,6 @@ const TOTAL_FRAMES = isMobile ? 400 : 499;      // Replace with exact count from
 const PAGE_COUNT   = 6;        // 6 distinct acts of our romantic story
 const LERP         = 0.02;     // Cinematic ultra-smooth slow interpolation (0.02 = fur-natural standard)
 const CONCURRENCY  = 48;       // High parallel worker queue for seamless loading
-
-// === DEVICE DETECTION ===
-const isMobile = /Mobi|Android|iPhone/i.test(navigator.userAgent) || window.innerWidth < 768;
-const FRAME_DIR = isMobile ? 'frames-mobile' : 'frames-webp';
 
 // === CANVAS SETUP (HiDPI Retina support with module-level dpr) ===
 const canvas = document.getElementById('gl-canvas');
